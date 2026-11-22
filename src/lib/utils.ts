@@ -9,3 +9,9 @@ export function escHtml(s: string): string {
   d.textContent = s;
   return d.innerHTML;
 }
+
+export const slugify = (title: string): string =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export const postPath = (p: { id: string; title: string }): string =>
+  `/writings/${slugify(p.title) || p.id}`;

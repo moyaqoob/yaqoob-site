@@ -5,7 +5,10 @@ export const PROFILE = {
   email: 'moyaqoob28@gmail.com',
   github: 'https://github.com/moyaqoob',
   linkedin: 'https://linkedin.com/in/moyaqoob',
-  photo: '/me.png',
+  photo: '/me.jpg',
+  company: 'Yuvi Works',
+  summary:
+    'I build production backend and AI systems: APIs, data, queues, and agentic workflows that have to stay up.',
   statusTitle: 'Building & shipping',
   statusDetail: 'Working at Yuvi Works',
 };

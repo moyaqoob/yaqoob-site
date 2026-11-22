@@ -10,7 +10,7 @@ interface NavProps {
 
 const LINKS: { href: string; label: string }[] = [
   { href: '#/work', label: 'Work' },
-  { href: '#/writing', label: 'Blogs' },
+  { href: '#/writing', label: 'Writing' },
   { href: '#/projects', label: 'Projects' },
 ];
 

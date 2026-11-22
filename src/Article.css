@@ -1,0 +1,30 @@
+/* Medium / every.to style reading view */
+.ar { background: #fff; min-height: 100vh; color: #242424; }
+.ar-bar { display: flex; align-items: center; justify-content: space-between; max-width: 1040px; margin: 0 auto; padding: 20px 24px; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 14px; }
+.ar-bar a { color: #6b6b6b; text-decoration: none; }
+.ar-bar a:hover { color: #242424; }
+.ar-bar .ar-brand { color: #242424; font-weight: 700; letter-spacing: -0.01em; }
+.ar-wrap { max-width: 680px; margin: 0 auto; padding: 40px 24px 96px; }
+.ar-kicker { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b6b6b; }
+.ar-title { font-family: 'Source Serif 4', Georgia, serif; font-size: clamp(32px, 6vw, 46px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin: 14px 0 0; color: #111; }
+.ar-dek { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 20px; line-height: 1.5; color: #6b6b6b; margin-top: 16px; }
+.ar-author { display: flex; align-items: center; gap: 12px; margin: 32px 0 40px; padding: 18px 0; border-top: 1px solid #ececec; border-bottom: 1px solid #ececec; font-family: 'Hanken Grotesk', system-ui, sans-serif; }
+.ar-author img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.ar-author b { display: block; font-size: 15px; color: #242424; }
+.ar-author span { font-size: 14px; color: #6b6b6b; }
+.ar-body { font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; line-height: 1.7; color: #242424; }
+.ar-body p { margin: 0 0 1.4em; }
+.ar-body h2 { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 28px; line-height: 1.25; letter-spacing: -0.02em; font-weight: 700; color: #111; margin: 2em 0 0.6em; }
+.ar-body h3 { font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 700; color: #111; margin: 1.6em 0 0.5em; }
+.ar-body ul, .ar-body ol { margin: 0 0 1.4em; padding-left: 1.3em; list-style: revert; }
+.ar-body li { padding-left: 0.2em; margin-bottom: 0.5em; }
+.ar-body li::before { content: none; }
+.ar-body a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ar-body blockquote { margin: 1.6em 0; padding-left: 1.2em; border-left: 3px solid #242424; font-style: italic; }
+.ar-body code { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.85em; background: #f4f4f4; padding: 0.1em 0.35em; border-radius: 4px; }
+.ar-body pre { background: #f6f6f6; padding: 16px 18px; border-radius: 8px; overflow-x: auto; margin: 0 0 1.4em; font-size: 15px; line-height: 1.55; }
+.ar-body pre code { background: none; padding: 0; }
+.ar-body img { max-width: 100%; border-radius: 6px; }
+.ar-foot { margin-top: 64px; padding-top: 28px; border-top: 1px solid #ececec; font-family: 'Hanken Grotesk', system-ui, sans-serif; font-size: 15px; }
+.ar-foot a { color: #242424; font-weight: 600; text-decoration: none; }
+.ar-foot a:hover { text-decoration: underline; }

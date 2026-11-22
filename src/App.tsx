@@ -1,26 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Post } from './types/post';
 import { usePosts } from './hooks/usePosts';
 import { STATIC_POSTS } from './content/articles';
-import { routeFromHash, type View } from './lib/routes';
-import Nav from './components/Nav';
-import Hero from './components/Hero';
-import Experience from './components/Experience';
-import About from './components/About';
-import Projects from './components/Projects';
-import Skills from './components/Skills';
-import Blogs from './components/Blogs';
-import TalkCta from './components/TalkCta';
-import Explore from './components/Explore';
-import Footer from './components/Footer';
-import { WorkPage, ProjectsPage, WritingPage } from './components/Pages';
+import { postPath } from './lib/utils';
+import Sheet from './components/Sheet';
+import ArticlePage from './components/ArticlePage';
 import AuthModal from './components/AuthModal';
 import EditorModal from './components/EditorModal';
-import ArticleViewModal from './components/ArticleViewModal';
 import './App.css';
+import './Sheet.css';
+import './Article.css';
 
 export default function App() {
-  const { posts, published, savePost, deletePost, fetchPosts } = usePosts();
+  const { posts, published, loading, savePost, deletePost, fetchPosts } = usePosts();
   const allPublished = useMemo(() => {
     const ids = new Set(published.map((p) => p.id));
     const extras = STATIC_POSTS.filter((p) => !ids.has(p.id));
@@ -29,21 +20,32 @@ export default function App() {
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
     );
   }, [published]);
-  const [view, setView] = useState<View>(routeFromHash);
   const [authOpen, setAuthOpen] = useState(false);
   const [editorOpen, setEditorOpen] = useState(false);
-  const [articleViewPost, setArticleViewPost] = useState<Post | null>(null);
   const [editorUnlocked, setEditorUnlocked] = useState(false);
+  const [path, setPath] = useState(window.location.pathname);
 
   useEffect(() => {
-    const onHash = () => setView(routeFromHash());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const onPop = () => setPath(window.location.pathname);
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
-  useEffect(() => {
-    if (view !== 'home') window.scrollTo(0, 0);
-  }, [view]);
+  const navigate = (to: string) => {
+    window.history.pushState(null, '', to);
+    setPath(window.location.pathname);
+    if (to.includes('#')) {
+      // let the page render, then jump to the anchor
+      setTimeout(() => document.getElementById(to.split('#')[1])?.scrollIntoView(), 0);
+    } else {
+      window.scrollTo(0, 0);
+    }
+  };
+
+  const slug = path.match(/^\/writings\/([^/]+)\/?$/)?.[1];
+  const article = slug
+    ? allPublished.find((p) => postPath(p) === `/writings/${slug}`) ?? null
+    : null;
 
   const handleOpenEditor = () => {
     if (editorUnlocked) setEditorOpen(true);
@@ -58,31 +60,15 @@ export default function App() {
 
   return (
     <>
-      <Nav onOpenEditor={handleOpenEditor} view={view} />
-      <main id="main-content" className="site-main">
-        {view === 'home' ? (
-          <div className="page-enter">
-            <Hero />
-            <Experience />
-            <Projects />
-            <About />
-            <Skills />
-            <Blogs posts={allPublished} onViewArticle={setArticleViewPost} />
-            <TalkCta />
-            <Explore />
-          </div>
-        ) : null}
-        {view === 'work' ? <WorkPage /> : null}
-        {view === 'projects' ? <ProjectsPage /> : null}
-        {view === 'writing' ? (
-          <WritingPage
-            posts={allPublished}
-            onViewArticle={setArticleViewPost}
-            onWriteFirst={handleOpenEditor}
-          />
-        ) : null}
-        <Footer />
-      </main>
+      {slug ? (
+        <ArticlePage post={article} loading={loading} onNavigate={navigate} />
+      ) : (
+        <Sheet
+          posts={allPublished}
+          onNavigate={navigate}
+          onOpenEditor={handleOpenEditor}
+        />
+      )}
       <AuthModal
         open={authOpen}
         onSuccess={handleAuthSuccess}
@@ -95,10 +81,6 @@ export default function App() {
         onSave={savePost}
         onDelete={deletePost}
         onRefresh={fetchPosts}
-      />
-      <ArticleViewModal
-        post={articleViewPost}
-        onClose={() => setArticleViewPost(null)}
       />
     </>
   );

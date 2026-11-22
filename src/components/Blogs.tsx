@@ -15,16 +15,11 @@ const Blogs: FC<BlogsProps> = ({
   featured = true,
   heading = true,
 }) => {
-  const list = featured ? posts.slice(0, 2) : posts;
+  const list = featured ? posts.slice(0, 4) : posts;
 
   return (
-    <section id="blogs" className="block-section">
-      {heading ? (
-        <div>
-          {featured ? <p className="kicker">Featured</p> : null}
-          <h2 className="block-title">Blogs</h2>
-        </div>
-      ) : null}
+    <section id="writing" className="block-section">
+      {heading ? <h2 className="block-title">Writing</h2> : null}
       <div className="blog-list">
         {list.length === 0 ? (
           <p className="muted">Nothing published yet.</p>
@@ -49,7 +44,7 @@ const Blogs: FC<BlogsProps> = ({
       </div>
       {featured ? (
         <a href="#/writing" className="text-link">
-          Show all blogs
+          All writing
         </a>
       ) : null}
     </section>
